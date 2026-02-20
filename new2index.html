@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tanah Kehormatan | Investasi Premium</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+    font-family:'Poppins',sans-serif;
+    color:white;
+    background:url('background.jpg') no-repeat center center fixed;
+    background-size:cover;
+    overflow-x:hidden;
+}
+.overlay{
+    background:rgba(0,0,0,0.85);
+    position:fixed;
+    width:100%;
+    height:100%;
+    top:0;
+    left:0;
+    z-index:-1;
+}
+section{
+    padding:80px 20px;
+    text-align:center;
+}
+h1{
+    font-family:'Playfair Display',serif;
+    font-size:52px;
+    color:#d4af37;
+    margin-bottom:20px;
+}
+.gold{color:#d4af37;}
+.box{
+    background:rgba(0,0,0,0.6);
+    border:1px solid #d4af37;
+    padding:30px;
+    border-radius:15px;
+    max-width:800px;
+    margin:20px auto;
+}
+button, .btn{
+    background:#d4af37;
+    color:black;
+    border:none;
+    padding:15px 35px;
+    border-radius:40px;
+    font-weight:600;
+    cursor:pointer;
+    margin-top:15px;
+}
+button:hover{background:white;}
+input{
+    padding:10px;
+    width:80%;
+    margin:10px 0;
+    border-radius:5px;
+    border:none;
+}
+.lang-toggle{
+    position:fixed;
+    top:20px;
+    right:20px;
+}
+</style>
+</head>
+<body>
+
+<div class="overlay"></div>
+
+<div class="lang-toggle">
+    <button onclick="toggleLang()">ID / EN</button>
+</div>
+
+<section>
+    <h1 id="title">TANAH KEHORMATAN</h1>
+    <p id="subtitle">Investasi Lahan Premium Berbasis Agrowisata</p>
+
+    <div class="box">
+        <p>📍 Total Lahan Dijual: <span class="gold">6 Hektar</span></p>
+        <p>💰 Harga: <span class="gold">Rp 150.000 / m²</span></p>
+        <p>📈 Minimal Investasi: <span class="gold">Rp 15.000.000</span></p>
+        <p>💵 Bagi Hasil: <span class="gold">4% per bulan</span></p>
+        <p>⏳ Durasi: <span class="gold">10 Tahun</span></p>
+
+        <a class="btn" href="https://wa.me/6285357017525" target="_blank">
+            Konsultasi via WhatsApp
+        </a>
+    </div>
+</section>
+
+<section>
+    <h1>Simulasi Keuntungan</h1>
+    <div class="box">
+        <input type="number" id="investasi" placeholder="Masukkan jumlah investasi">
+        <br>
+        <button onclick="hitung()">Hitung 4% / bulan</button>
+        <h2 id="hasil" class="gold"></h2>
+    </div>
+</section>
+
+<section>
+    <h1>Grafik Pertumbuhan 10 Tahun</h1>
+    <div class="box">
+        <canvas id="growthChart"></canvas>
+    </div>
+</section>
+
+<section>
+    <h1>Login Investor</h1>
+    <div class="box">
+        <input type="text" placeholder="Email">
+        <input type="password" placeholder="Password">
+        <button>Login</button>
+    </div>
+</section>
+
+<script>
+function hitung(){
+    let modal = document.getElementById("investasi").value;
+    let profit = modal * 0.04;
+    document.getElementById("hasil").innerHTML =
+        "Estimasi bagi hasil per bulan: Rp " + profit.toLocaleString();
+}
+
+const ctx = document.getElementById('growthChart').getContext('2d');
+let modalAwal = 15000000;
+let data = [];
+for(let i=1;i<=10;i++){
+    modalAwal += modalAwal * 0.48; // approx 4% per bulan x 12
+    data.push(Math.round(modalAwal));
+}
+
+new Chart(ctx, {
+    type: 'line',
+    data: {
+        labels: ['T1','T2','T3','T4','T5','T6','T7','T8','T9','T10'],
+        datasets: [{
+            label: 'Pertumbuhan Estimasi',
+            data: data,
+            borderColor: '#d4af37',
+            tension:0.3
+        }]
+    },
+    options: {
+        plugins:{legend:{labels:{color:'white'}}},
+        scales:{
+            x:{ticks:{color:'white'}},
+            y:{ticks:{color:'white'}}
+        }
+    }
+});
+
+function toggleLang(){
+    let title = document.getElementById("title");
+    let subtitle = document.getElementById("subtitle");
+
+    if(title.innerHTML == "TANAH KEHORMATAN"){
+        title.innerHTML = "HONOR LAND INVESTMENT";
+        subtitle.innerHTML = "Premium Agro Tourism Land Investment";
+    }else{
+        title.innerHTML = "TANAH KEHORMATAN";
+        subtitle.innerHTML = "Investasi Lahan Premium Berbasis Agrowisata";
+    }
+}
+</script>
+
+</body>
+</html>
